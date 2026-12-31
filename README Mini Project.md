@@ -4,7 +4,7 @@ A C# and Blazor web application that helps prospective transfer students compare
 
 **Project status:** Working educational prototype | MSSA Cloud Application Development mini-project | Active development
 
-> **Important:** All university requirements, dates, fees and credit thresholds in this prototype are fictional mock data. Results demonstrate application logic, not official admissions eligibility or a guarantee of acceptance.
+> Important: All university requirements, dates, fees and credit thresholds in this prototype are fictional mock data. Results demonstrate application logic, not official admissions eligibility or a guarantee of acceptance.
 
 ## Table of contents
 
