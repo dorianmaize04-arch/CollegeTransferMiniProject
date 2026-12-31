@@ -68,7 +68,6 @@ The current prototype focuses on proving the eligibility workflow before expandi
 
 - Centralize the initial transfer eligibility comparison in one application.
 - Allow students to enter academic information once and compare it against multiple mock programs.
-- Demonstrate reusable eligibility logic that evaluates the six admission conditions.
 - Provide a clear eligibility result for each mock program and establish a foundation for future development.
 
 ### 1.4 Project scope
