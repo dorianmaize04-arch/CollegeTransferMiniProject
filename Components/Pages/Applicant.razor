@@ -1,0 +1,139 @@
+﻿
+@page "/applicant"
+@rendermode InteractiveServer
+@using SchoolTransferProject.Services
+@using SchoolTransferProject.Models
+@using SchoolTransferProject.Data
+
+<h1>Applicant Information</h1>
+
+<h3>Applicant</h3>
+
+
+<div>   
+<label> First Name: </label>
+<input type="text" @bind="applicant.FirstName" />
+</div>
+
+<div>
+<label> Last Name: </label>
+<input type="text" @bind="applicant.LastName" />
+</div>
+
+<div>
+<label> Cumulative GPA: </label>
+    <input type="number" step="0.10" max="4" min="1" @bind="applicant.CumulativeGPA" />
+</div>
+
+<div>
+<label> Major / Field of Study: </label>
+<input type="text" @bind="applicant.IntendedMajor" />   
+</div>
+
+<div>
+    <label>Completed Transfer Credits: </label>
+    <input type="number" step="5" @bind="applicant.CompletedCredits" />
+</div>
+
+
+<h1>Completed Prerequisite Courses</h1>
+
+@foreach (var AvailableCourse in AvailableCourses)
+{
+    <div>
+    <input type="checkbox" @onchange="(e) => UpdateCompletedCourses(AvailableCourse, (bool)e.Value!)" />
+    <label>@AvailableCourse</label>
+    </div>
+}
+<button @onclick="SubmitApplication">Submit</button>
+@if (IsSubmitted)
+{
+    <h3>Application Info Submitted!</h3>
+    <p>First Name: @applicant.FirstName</p>
+    <p>Last Name: @applicant.LastName</p>
+    <p>Cumulative GPA: @applicant.CumulativeGPA</p>
+    <p>Intended Major:@applicant.IntendedMajor</p>
+
+    <h3>Completed Courses</h3>
+    @foreach (var CompletedCourse in applicant.CompletedCourses)
+    {
+        <div>
+            <p>Completed Course: @CompletedCourse</p>
+        </div>
+    }
+
+    
+}
+
+<h3>Available Universities</h3>
+
+@foreach (var university in universityData.Universities)
+{
+    bool isEligible = eligibilityService.CheckEligibility(applicant, university);
+
+    <p>School: @university.UniversityName</p>
+    <p>Major: @university.Major</p>
+    <p>Minimum GPA: @university.MinimumGPA</p>
+    <p>Application Deadline: @university.ApplicationDeadline.ToShortDateString()</p>
+    if(IsSubmitted)
+    {
+        if (isEligible == true)
+        {
+            <p>Status: Eligible</p>
+        }
+        else
+        {
+            <p>Status: Not Eligible</p>
+        }
+    }
+    <hr />
+   
+}
+@code {
+
+
+    private bool IsSubmitted = false;
+    private void SubmitApplication()
+    {
+        IsSubmitted = true;
+    }
+
+    private UniversityData universityData = new UniversityData();
+
+    private SchoolTransferProject.Models.Applicant applicant = new SchoolTransferProject.Models.Applicant();
+
+    private List<string> AvailableCourses { get; set; } = new List<string>()
+
+    {
+        "Calculus I",
+        "Calculus II",
+        "Calculus III",
+        "Physics I",
+        "Programming I",
+        "Programming II",
+        "Discrete Mathematics"
+
+    };
+
+    private void UpdateCompletedCourses(string course, bool isChecked)
+    {
+        if (isChecked == true)
+        {
+            applicant.CompletedCourses.Add(course);
+        }
+
+        else
+        {
+            applicant.CompletedCourses.Remove(course);
+        }
+
+
+    }
+
+    private EligibilityService eligibilityService = new EligibilityService();
+    
+
+}
+
+
+
